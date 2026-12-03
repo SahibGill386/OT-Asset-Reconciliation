@@ -1,0 +1,6 @@
+asset_tag,mac,hostname,owner,location
+LAB-0001,08:00:27:24:5D:FF,kali-client,IT (Sahib),Lab LAN
+LAB-0002,08:00:27:14:E5:E2,kali-dmz,IT (Sahib),Lab DMZ
+LAB-0101,00:B0:5A:11:20:01,lh-01,Automation Engineering,Bay 2 liquid handler
+LAB-0102,00:B0:5A:11:20:02,pr-01,Assay Team,Bay 2 plate reader
+LAB-0103,00:1E:C9:7A:3F:10,ipc-01,Automation Engineering,Bay 3 instrument PC
