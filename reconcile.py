@@ -32,10 +32,6 @@ for mac, doc in documented.items():  # now go through every documented asset
     if mac not in detected:  # it never showed up on the network
         not_seen.append(doc)  # offline, moved, retired, or the record is wrong
         
-for mac, doc in documented.items():  # now go through every documented asset
-    if mac not in detected:  # it never showed up on the network
-        not_seen.append(doc)  # offline, moved, retired, or the record is wrong
-        
 print(f"\nMATCHED ({len(matched)})")  # section header with a count
 for d in matched:  # one line per accurate record
     print(f"  {d['asset_tag']}  {d['hostname']}  owner: {d['owner']}  location: {d['location']}")
