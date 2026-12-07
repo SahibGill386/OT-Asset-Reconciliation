@@ -36,7 +36,7 @@ python3 reconcile.py
 
 ## Sample data
 
-The two Kali rows are real machines from my OPNsense homelab. The rest are made up lab gear: a liquid handler, a plate reader, an instrument PC that got reimaged, and a Raspberry Pi nobody claimed. The MAC formats are mixed between the files on purpose to test the cleanup.
+The two Kali rows are VMs from my OPNsense lab. The rest are made up lab gear: a liquid handler, a plate reader, an instrument PC that got reimaged, and a Raspberry Pi nobody claimed. The MAC formats are mixed between the files on purpose to test the cleanup.
 
 ## Sample output
 
@@ -56,9 +56,36 @@ DOCUMENTED, NOT SEEN (1)
   LAB-0102  pr-01  owner: Assay Team  location: Bay 2 plate reader
 ```
 
+## Run 2: real data from my own firewall
+
+The sample data above is mostly made up, so I ran it again on my own lab. The files are in `real-run/`.
+
+- `arp.txt`: the ARP table from my OPNsense firewall (`arp -an`)
+- `detected.csv`: just the IPs and MACs from that table
+- `documented.csv`: my inventory, the 5 network ports on my 3 VMs
+
+The first try was wrong. It said nothing matched and 5 devices were renamed. ARP doesn't have hostnames, so the script was comparing a blank name to the name in my inventory. I changed it to only compare names when there is one.
+
+| | Matched | Renamed | Undocumented | Not seen |
+|---|---|---|---|---|
+| Before | 0 | 5 | 1 | 0 |
+| After | 5 | 0 | 1 | 0 |
+
+The undocumented one is VirtualBox's own router. I recognized its MAC from a packet capture I did earlier, where it was the next hop for my pings.
+
+My Kali client also got a new IP since the sample data (.179 to .180) and it still matched, because the script goes by MAC.
+
+To run it:
+
+```
+cd real-run
+python3 ../reconcile.py
+```
+
 ## Limits
 
 - MACs can be spoofed.
+- ARP has no hostnames, so with ARP data alone it cannot tell if a device was renamed. That needs DHCP leases or something else with names.
 - An ARP table only sees networks the firewall sits on directly. A device behind another router shows up with the router's MAC.
 - A device that's powered off during the export looks missing.
 - Some devices randomize their MAC, and a replaced network card changes it.
