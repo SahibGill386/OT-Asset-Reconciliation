@@ -1,0 +1,6 @@
+? (10.0.2.15) at 08:00:27:bc:e0:30 on em0 permanent [ethernet]
+? (10.0.2.2) at 52:54:00:12:35:00 on em0 expires in 252 seconds [ethernet]
+? (172.16.10.50) at 08:00:27:14:e5:e2 on em1 expires in 1175 seconds [ethernet]
+? (172.16.10.1) at 08:00:27:98:05:a0 on em1 permanent [ethernet]
+? (192.168.10.1) at 08:00:27:ff:f5:40 on em2 permanent [ethernet]
+? (192.168.10.180) at 08:00:27:24:5d:ff on em2 expires in 251 seconds [ethernet]

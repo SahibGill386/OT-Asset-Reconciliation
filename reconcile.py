@@ -2,7 +2,7 @@
 import csv # basically pythons built in csv reader 
 
 # First six char (OUI) = who made the net card 
-VENDORS = {"080027": "VirtualBox VM", "005056": "VMware VM", "B827EB": "Raspberry Pi", "001EC9": "Dell"}
+VENDORS = {"080027": "VirtualBox VM", "005056": "VMware VM", "B827EB": "Raspberry Pi", "001EC9": "Dell", "525400": "QEMU virtual NIC"}
 
 def clean(mac):  # makes every MAC look the same so two files can be compared
     # strip spaces, uppercase it, then delete colons, hyphens and dots
@@ -23,7 +23,7 @@ matched, renamed, undocumented, not_seen = [], [], [], []  # four empty result l
 for mac, seen in detected.items():  # go through every device seen on the network
     if mac not in documented:  # no asset record has this MAC
         undocumented.append(seen)  # unknown device: find an owner or pull it
-    elif seen["hostname"].lower() != documented[mac]["hostname"].lower():  # known MAC, different name
+    elif seen["hostname"] and seen["hostname"].lower() != documented[mac]["hostname"].lower():  # known MAC, different name
         renamed.append((seen, documented[mac]))  # keep both rows so we can show the difference
     else:  # MAC and hostname both line up
         matched.append(documented[mac])  # the record is accurate

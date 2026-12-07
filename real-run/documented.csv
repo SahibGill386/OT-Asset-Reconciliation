@@ -1,0 +1,6 @@
+asset_tag,mac,hostname,owner,location
+LAB-0001,08:00:27:24:5D:FF,kali-client,Sahib,LAN
+LAB-0002,08:00:27:14:E5:E2,kali-dmz,Sahib,Instrument zone
+LAB-0003,08:00:27:FF:F5:40,opnsense-lan,Sahib,Firewall LAN port
+LAB-0004,08:00:27:98:05:A0,opnsense-opt1,Sahib,Firewall instrument port
+LAB-0005,08:00:27:BC:E0:30,opnsense-wan,Sahib,Firewall WAN port
